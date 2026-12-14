@@ -8,3 +8,4 @@ chmod +x sysreport.sh
 
 ## Cách sử dụng
 ./sysreport.sh <đường_dẫn_tệp_báo_cáo>
+Ghi chú: Sẽ bổ sung mục nhiệt độ CPU ở phiên bản tiếp theo.

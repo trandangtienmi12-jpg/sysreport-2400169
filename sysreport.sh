@@ -19,7 +19,7 @@ get_users_uid_1000() {
 }
 
 DISK_USAGE_PCT=$(df -P / | awk 'NR==2 {gsub("%",""); print $5}')
-PROC_COUNT=$(ps -e --no-headers | wc -l)
+PROC_COUNT="SAI_DU_LIEU"
 
 {
     echo "=========================================="

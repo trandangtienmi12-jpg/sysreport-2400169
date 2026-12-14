@@ -51,3 +51,12 @@ if [ "$DISK_USAGE_PCT" -gt 80 ]; then
 else
     echo "Ổ đĩa ổn định (${DISK_USAGE_PCT}%)"
 fi
+
+{
+    echo ""
+    echo "--- DIA CHI IP CAC CARD MANG (ip -br addr) ---"
+    ip -br addr
+    echo ""
+    echo "--- CAC CONG DANG LANG NGHE (ss -tuln) ---"
+    ss -tuln
+} >> "$OUTPUT_FILE"

@@ -1,0 +1,610 @@
+Script started on 2026-12-14 10:18:49+03:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="120" LINES="50"]
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ whoami
+[?2004ldang_tien
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ hostname
+[?2004lDESKTOP-AAP6DC1
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ date
+[?2004lMon Dec 14 10:18:57 EAT 2026
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ uname -r
+[?2004l6.18.40.1-microsoft-standard-WSL2
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ git --version
+[?2004lgit version 2.53.0
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ ```
+[?2004l[?2004h> 
+[?2004l[?2004h> ---
+[?2004l[?2004h> 
+[?2004l[?2004h> ### Phần 1. Quản trị Linux: người dùng, nhóm, tệp và phân quyền (2,5 điểm)
+[?2004l[?2004h> 
+[?2004l[?2004h> 1. Tạo nhóm `devteam`, hai người dùng `dev_tien` và `test_tien` (shell `/bin/bash`, có thư mục home), đặt mật khẩu cho cả hai:
+[?2004l[?2004h> ```bash
+[?2004l---: command not found
+1.: command not found
+,: command not found
+và: command not found
+bash: command substitution: line 2: syntax error: unexpected end of file from `(' command on line 1
+bash: command substitution: line 1: syntax error near unexpected token `)'
+bash: command substitution: line 1: `, có thư mục home), đặt mật khẩu cho cả hai:'
+bash: devteamdev_tientest_tien/bin/bashbash: No such file or directory
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ sudo groupadd devteam
+[?2004l[sudo: authenticate] Password: *************************************                                     
+sudo: Authentication failed, try again.
+[sudo: authenticate] Password: **************************************                                      
+sudo: Authentication failed, try again.
+[sudo: authenticate] Password: ********************                    
+sudo: maximum 3 incorrect authentication attempts
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ sudo passwd test_tien
+[?2004l[sudo: authenticate] Password: 
+
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ sudo groupadd devteam
+[?2004l[sudo: authenticate] Password: *************************************                                     
+sudo: Authentication failed, try again.
+[sudo: authenticate] Password: **************************************                                      
+sudo: Authentication failed, try again.
+[sudo: authenticate] Password: ********************                    
+sudo: maximum 3 incorrect authentication attempts
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ sudo passwd test_tien
+[?2004l[sudo: authenticate] Password: *****     
+passwd: user 'test_tien' does not exist
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ sudo groupadd devteam
+[?2004lsudo useradd -m -s /bin/bash dev_tien
+sudo useradd -m -s /bin/bash test_tien
+sudo passwd dev_tien
+sudo passwd test_tien[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ 
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ id dev_tien
+[?2004lid: 'dev_tien': no such user
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ id test_tien
+[?2004lid: 'test_tien': no such user
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ ls -ld /opt/sysreport/logs
+[?2004lls: cannot access '/opt/sysreport/logs': No such file or directory
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ ls -l /opt/sysreport/logs/test_setgid.txt
+[?2004lls: cannot access '/opt/sysreport/logs/test_setgid.txt': No such file or directory
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ 
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ su - test_tien -c "ls -la /opt/sysreport/src" > ~/thuchanh_2400169/permission_test.txt 2>&1
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ cat ~/thuchanh_2400169/permission_test.txt
+[?2004lsu: user test_tien does not exist or the user entry does not contain all the required fields
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ 
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ find /etc -type f -name "*.conf" -size +1k -exec du -h {} + 2>/dev/null | sort -hr | head -n 10 > ~/thuchanh_2400169/conf_top10.txt
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ cat ~/thuchanh_2400169/conf_top10.txt
+[?2004l12K	/etc/sudo_logsrvd.conf
+12K	/etc/sensors3.conf
+8.0K	/etc/sudo.conf
+8.0K	/etc/security/access.conf
+8.0K	/etc/ca-certificates.conf
+4.0K	/etc/ucf.conf
+4.0K	/etc/systemd/user.conf
+4.0K	/etc/systemd/system.conf
+4.0K	/etc/systemd/sleep.conf
+4.0K	/etc/systemd/resolved.conf
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ ```[cite: 1, 3]
+[?2004l[?2004h> 
+[?2004l[?2004h> Bạn chạy xong đoạn này rồi gửi ảnh hoặc báo kết quả để mình hướng dẫn tiếp **Phần 2** nhé.
+[?2004l[?2004h> id dev_tien
+[?2004l[?2004h> id test_tien
+[?2004l[?2004h> ls -ld /opt/sysreport/logs
+[?2004l[?2004h> ls -l /opt/sysreport/logs/test_setgid.txt
+[?2004l[?2004h> su - test_tien -c "ls -la /opt/sysreport/src" > ~/thuchanh_2400169/permission_test.txt 2>&1
+[?2004l[?2004h> cat ~/thuchanh_2400169/permission_test.txt
+[?2004l[?2004h> ^C[?2004l[?2004h[?2004l
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ wsl -u root bash -c '
+[?2004l[?2004h> groupadd -f devteam
+[?2004l[?2004h> id dev_tien >/dev/null 2>&1 || useradd -m -s /bin/bash dev_tien
+[?2004l[?2004h> id test_tien >/dev/null 2>&1 || useradd -m -s /bin/bash test_tien
+[?2004l[?2004h> echo "dev_tien:123456" | chpasswd
+[?2004l[?2004h> echo "test_tien:123456" | chpasswd
+[?2004l[?2004h> usermod -aG devteam dev_tien
+[?2004l[?2004h> mkdir -p /opt/sysreport/{src,docs,logs,backup}
+[?2004l[?2004h> chown -R dev_tien:devteam /opt/sysreport
+[?2004l[?2004h> chmod -R 750 /opt/sysreport
+[?2004l[?2004h> chmod 770 /opt/sysreport/logs
+[?2004l[?2004h> chmod g+s /opt/sysreport/logs
+[?2004l[?2004h> touch /opt/sysreport/logs/test_setgid.txt
+[?2004l[?2004h> '
+[?2004lwsl: command not found
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ id dev_tien
+[?2004lid: 'dev_tien': no such user
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ id test_tien
+[?2004lid: 'test_tien': no such user
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ ls -ld /opt/sysreport/logs
+[?2004lls: cannot access '/opt/sysreport/logs': No such file or directory
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ ls -l /opt/sysreport/logs/test_setgid.txt
+[?2004lls: cannot access '/opt/sysreport/logs/test_setgid.txt': No such file or directory
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ su - test_tien -c "ls -la /opt/sysreport/src" > ~/thuchanh_2400169/permission_test.txt 2>&1
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ cat ~/thuchanh_2400169/permission_test.txt
+[?2004lsu: user test_tien does not exist or the user entry does not contain all the required fields
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ mkdir -p ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cat << 'EOF' > sysreport.sh
+[?2004l[?2004h> #!/bin/bash
+[?2004l[?2004h> # Tac gia: Tran Dang Tien
+[?2004l[?2004h> # MSSV: 2400169
+[?2004l[?2004h> # Mo ta: Thu thap thong tin he thong Linux va xuat bao cao
+[?2004l[?2004h> 
+[?2004l[?2004h> if [ "$#" -ne 1 ]; then
+[?2004l[?2004h>     echo "Usage: ./sysreport.sh <output_file>"
+[?2004l[?2004h>     exit 1
+[?2004l[?2004h> fi
+[?2004l[?2004h> 
+[?2004l[?2004h> OUTPUT_FILE="$1"
+[?2004l[?2004h> 
+[?2004l[?2004h> get_high_mem_procs() {
+[?2004l[?2004h>     ps aux --sort=-%mem | head -n 6
+[?2004l[?2004h> }
+[?2004l[?2004h> 
+[?2004l[?2004h> get_users_uid_1000() {
+[?2004l[?2004h>     awk -F: '$3 >= 1000 { print $1 ":" $3 }' /etc/passwd
+[?2004l[?2004h> }
+[?2004l[?2004h> 
+[?2004l[?2004h> DISK_USAGE_PCT=$(df -P / | awk 'NR==2 {gsub("%",""); print $5}')
+[?2004l[?2004h> PROC_COUNT=$(ps -e --no-headers | wc -l)
+[?2004l[?2004h> 
+[?2004l[?2004h> {
+[?2004l[?2004h>     echo "=========================================="
+[?2004l[?2004h>     echo "BAO CAO HE THONG LINUX - SYSREPORT"
+[?2004l[?2004h>     echo "=========================================="
+[?2004l[?2004h>     echo "Thoi diem tao bao cao  : $(date '+%Y-%m-%d %H:%M:%S')"
+[?2004l[?2004h>     echo "Ten may va kernel      : $(hostname) - $(uname -r)"
+[?2004l[?2004h>     echo "So tien trinh dang chay: ${PROC_COUNT}"
+[?2004l[?2004h>     echo ""
+[?2004l[?2004h>     echo "--- DUNG LUONG RAM (free -h) ---"
+[?2004l[?2004h>     free -h
+[?2004l[?2004h>     echo ""
+[?2004l[?2004h>     echo "--- DUNG LUONG PHAN VUNG / (df -h /) ---"
+[?2004l[?2004h>     df -h /
+[?2004l[?2004h>     echo ""
+[?2004l[?2004h>     echo "--- TOP 5 TIEN TRINH CHIEM NHIEU BO NHO NHAT ---"
+[?2004l[?2004h>     get_high_mem_procs
+[?2004l[?2004h>     echo ""
+[?2004l[?2004h>     echo "--- NGUOI DUNG CO UID >= 1000 ---"
+[?2004l[?2004h>     for entry in $(get_users_uid_1000); do
+[?2004l[?2004h>         uname_val="${entry%%:*}"
+[?2004l[?2004h>         uid_val="${entry##*:}"
+[?2004l[?2004h>         echo "User: $uname_val | UID: $uid_val"
+[?2004l[?2004h>     done
+[?2004l[?2004h> } > "$OUTPUT_FILE"
+[?2004l[?2004h> 
+[?2004l[?2004h> if [ "$DISK_USAGE_PCT" -gt 80 ]; then
+[?2004l[?2004h>     echo "CẢNH BÁO: Ổ đĩa sắp đầy (${DISK_USAGE_PCT}%)"
+[?2004l[?2004h> else
+[?2004l[?2004h>     echo "Ổ đĩa ổn định (${DISK_USAGE_PCT}%)"
+[?2004l[?2004h> fi
+[?2004l[?2004h> EOF
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ chmod +x sysreport.sh
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ ./sysreport.sh report_2400169.txt
+[?2004lỔ đĩa ổn định (1%)
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cat report_2400169.txt
+[?2004l==========================================
+BAO CAO HE THONG LINUX - SYSREPORT
+==========================================
+Thoi diem tao bao cao  : 2026-12-14 10:29:57
+Ten may va kernel      : DESKTOP-AAP6DC1 - 6.18.40.1-microsoft-standard-WSL2
+So tien trinh dang chay: 34
+
+--- DUNG LUONG RAM (free -h) ---
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       560Mi        14Gi       4.0Mi       237Mi        15Gi
+Swap:          4.0Gi          0B       4.0Gi
+
+--- DUNG LUONG PHAN VUNG / (df -h /) ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.3G  955G   1% /
+
+--- TOP 5 TIEN TRINH CHIEM NHIEU BO NHO NHAT ---
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root         238  0.0  0.2 123460 32668 ?        Ssl  10:16   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+root         156  0.0  0.1  44096 29700 ?        Ss   10:16   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+root          47  0.0  0.1  50576 19688 ?        S<s  10:16   0:00 /usr/lib/systemd/systemd-journald
+root           1  0.0  0.0  24580 15508 ?        Ss   10:16   0:00 /sbin/init
+systemd+      65  0.0  0.0  22416 14500 ?        Ss   10:16   0:00 /usr/lib/systemd/systemd-resolved
+
+--- NGUOI DUNG CO UID >= 1000 ---
+User: nobody | UID: 65534
+User: dang_tien | UID: 1000
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ (crontab -l 2>/dev/null; echo "30 7 * * 1-5 ~/thuchanh_2400169/sysreport/sysreport.sh /tmp/sysreport_daily.txt") | crontab -
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ crontab -l > ~/thuchanh_2400169/crontab.txt
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cat ~/thuchanh_2400169/crontab.txt
+[?2004l30 7 * * 1-5 ~/thuchanh_2400169/sysreport/sysreport.sh /tmp/sysreport_daily.txt
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004lt[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git config --global user.name "Tran Dang Tien"
+[?2004lc[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git config --global user.email "trandangtienmi12-jpg@users.noreply.github.com"
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git config --global init.defaultBranch main
+[?2004l r[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git config --global --list > ~/thuchanh_2400169/gitconfig.txt
+[?2004ld mạ[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004ln[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git init
+[?2004lInitialized empty Git repository in /home/dang_tien/thuchanh_2400169/sysreport/.git/
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cat << 'EOF' > .gitignore
+[?2004l[?2004h> report_*.txt
+[?2004le (`ss -tuln`[?2004h> tmp/
+[?2004l và[?2004h> *.log
+[?2004l[?2004h> EOF
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l�[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git status
+[?2004l�t mô tảOn branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	[31m.gitignore[m
+	[31msysreport.sh[m
+
+nothing added to commit but untracked files present (use "git add" to track)
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l [?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cat << 'EOF' > README.md
+[?2004l[?2004h> # sysreport
+[?2004l[?2004h> 
+[?2004l[?2004h> Công cụ dòng lệnh mã nguồn mở viết bằng Shell Script giúp thu thập thông tin hệ thống Linux và xuất báo cáo.
+[?2004l[?2004h> 
+[?2004l[?2004h> ## Cài đặt
+[?2004l�[?2004h> Cấp quyền thực thi cho script:
+[?2004l[?2004h> chmod +x sysreport.sh
+[?2004lr[?2004h> 
+[?2004lk[?2004h> ## Cách sử dụng
+[?2004l **[?2004h> ./sysreport.sh <đường_dẫn_tệp_báo_cáo>
+[?2004l*C[?2004h> EOF
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004lr[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git add sysreport.sh
+[?2004lm merge**[cite: 1].
+
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git commit -m "feat: add system report shell script"
+[?2004l[main (root-commit) 4298e39] feat: add system report shell script
+ 1 file changed, 53 insertions(+)
+ create mode 100755 sysreport.sh
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l [?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git add README.md
+[?2004lses #<s[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git commit -m "docs: add project overview, installation, and usage"
+[?2004l[main 2886678] docs: add project overview, installation, and usage
+ 1 file changed, 10 insertions(+)
+ create mode 100644 README.md
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l�[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git add .gitignore
+[?2004l→[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git commit -m "chore: ignore report files, tmp directory, and log files"
+[?2004l[main 49f67c8] chore: ignore report files, tmp directory, and log files
+ 1 file changed, 3 insertions(+)
+ create mode 100644 .gitignore
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l�[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git tag -a v1.0.0 -m "Release version 1.0.0"
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l�[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ sed -i 's/PROC_COUNT=$(ps -e --no-headers | wc -l)/PROC_COUNT="SAI_DU_LIEU"/' sysreport.sh
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git add sysreport.sh
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git commit -m "feat: introduce intentional bug in process count" [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K"
+[?2004l[main b318603] feat: introduce intentional bug in process count
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004li[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git log --oneline -n 5
+[?2004lẽ [?1h=[33mb318603[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m feat: introduce intentional bug in process count[m
+[33m49f67c8[m[33m ([m[1;33mtag: [m[1;33mv1.0.0[m[33m)[m chore: ignore report files, tmp directory, and log files[m
+[33m2886678[m docs: add project overview, installation, and usage[m
+[33m4298e39[m feat: add system report shell script[m
+[K[?1l>[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ it diff HEAD~1 HEAD
+[?2004lit: command not found
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l�[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ BAD_COMMIT=$(git log --oneline -n 1 --format=%H)
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git revert --no-edit "$BAD_COMMIT"
+[?2004lommit[main e11eba3] Revert "feat: introduce intentional bug in process count"
+ Date: Mon Dec 14 10:32:42 2026 +0300
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l [?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cat << 'EOF' > answers.md
+[?2004l[?2004h> ## 1. Phân biệt `git revert` và `git reset --hard`
+[?2004lc[?2004h> - **`git revert`**: Tạo một commit mới đảo ngược thay đổi của commit cũ, giữ nguyên lịch sử commit phía trước nên an toàn khi nhánh đã đẩy lên remote hoặc chia sẻ với nhóm.
+[?2004l[?2004h> - **`git reset --hard`**: Đưa con trỏ nhánh lùi về commit mục tiêu và xóa bỏ các commit sau đó khỏi lịch sử nhánh hiện tại, đồng thời ghi đè cả staging area và working directory (dễ làm mất lịch sử và gây xung đột nếu nhánh đã push).
+[?2004l[?2004h> EOF
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git log --oneline --graph --all > ~/thuchanh_2400169/gitlog.txt
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cat ~/thuchanh_2400169/gitlog.txt
+[?2004l* e11eba3 Revert "feat: introduce intentional bug in process count"
+* b318603 feat: introduce intentional bug in process count
+* 49f67c8 chore: ignore report files, tmp directory, and log files
+* 2886678 docs: add project overview, installation, and usage
+* 4298e39 feat: add system report shell script
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ ```[cite: 1]
+[?2004l[?2004h> 
+[?2004l[?2004h> ---
+[?2004l[?2004h> 
+[?2004l[?2004h> ### Phần 4: Cộng tác trên GitHub[cite: 1]
+[?2004l[?2004h> 
+[?2004l[?2004h> #### Bước 4.1: Tạo repo `sysreport-2400169` trên GitHub và đẩy `main` + `v1.0.0`
+[?2004l[?2004h> 1. Trên trang GitHub của bạn (`trandangtienmi12-jpg`), bấm nút **`+`** ở góc trên bên phải → **New repository**[cite: 8].
+[?2004l[?2004h> 2. Đặt **Repository name** là `sysreport-2400169`, chọn **Public**, **không** tích chọn *Add a README file*, rồi bấm **Create repository**[cite: 1].
+[?2004l[?2004h> 3. Chạy lệnh trong WSL:
+[?2004l[?2004h> ```bash
+[?2004l[cite:: command not found
+---: command not found
+trên: command not found
++: command not found
+bash: command substitution: line 2: syntax error near unexpected token `('
+bash: command substitution: line 2: `1. Trên trang GitHub của bạn ('
+bash: command substitution: line 1: syntax error near unexpected token `)'
+bash: command substitution: line 1: `), bấm nút **'
+README.md: command not found
+2.: command not found
+,: command not found
+3.: command not found
+sysreport-2400169mainv1.0.0trandangtienmi12-jpg+sysreport-2400169bash: command not found
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git remote add origin https://github.com/trandangtienmi12-jpg/sysreport-2400169.git
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git push -u origin main
+[?2004lUsername for 'https://github.com': Password for 'https://git%20push%20origin%20v1.0.0%0D%60%60%60%5Bcite%3A%201%2C%208%5D%0D%2A%28N%E1%BA%BFu%20GitHub%20h%E1%BB%8Fi%20%C4%91%C4%83ng%20nh%E1%BA%ADp%2C%20nh%E1%BA%ADp%20username%20%60trandangtienmi12-jpg%60%20v%C3%A0%20d%C3%B9ng%20Personal%20Access%20Token%20%28classic%29%20l%C3%A0m%20m%E1%BA%ADt%20kh%E1%BA%A9u.%29%2A%5Bcite%3A%201%2C%208%5D%0D%0D%23%23%23%23%20B%C6%B0%E1%BB%9Bc%204.2%3A%20T%E1%BA%A1o%20nh%C3%A1nh%20%60feature%2Fnetwork-info%60%2C%20th%C3%AAm%20b%C3%A1o%20c%C3%A1o%20m%E1%BA%A1ng%20v%C3%A0%20%C4%91%E1%BA%A9y%20l%C3%AAn%20GitHub%0D%60%60%60bash%0Dgit%20checkout%20-b%20feature%2Fnetwork-info%0D%0Dcat%20%3C%3C%20%27EOF%27%20%3E%3E%20sysreport.sh%0D%0D%7B%0D%20%20%20%20echo%20%22%22%0D%20%20%20%20echo%20%22---%20DIA%20CHI%20IP%20CAC%20CARD%20MANG%20%28ip%20-br%20addr%29%20---%22%0D%20%20%20%20ip%20-br%20addr%0D%20%20%20%20echo%20%22%22%0D%20%20%20%20echo%20%22---%20CAC%20CONG%20DANG%20LANG%20NGHE%20%28ss%20-tuln%29%20---%22%0D%20%20%20%20ss%20-tuln%0D%7D%20%3E%3E%20%22%24OUTPUT_FILE%22%0DEOF%0D%0Dgit%20add%20sysreport.sh%0Dgit%20commit%20-m%20%22feat%3A%20add%20network%20interface%20IP%20and%20listening%20ports%20report%22%0Dgit%20push%20-u%20origin%20feature%2Fnetwork-info%0D%60%60%60%5Bcite%3A%201%5D%0D%0D%23%23%23%23%20B%C6%B0%E1%BB%9Bc%204.3%3A%20T%E1%BA%A1o%20xung%20%C4%91%E1%BB%99t%20%28merge%20conflict%29%20tr%C3%AAn%20d%C3%B2ng%20%C4%91%E1%BA%A7u%20%60README.md%60%0D%60%60%60bash%0Dgit%20checkout%20main%0Dsed%20-i%20%271s%2F.%2A%2F%23%20sysreport%20-%20C%C3%B4ng%20c%E1%BB%A5%20b%C3%A1o%20c%C3%A1o%20h%E1%BB%87%20th%E1%BB%91ng%20Linux%20%28nh%C3%A1nh%20main%29%2F%27%20README.md%0Dgit%20add%20README.md%0Dgit%20commit%20-m%20%22docs%3A%20update%20top%20description%20on%20main%22%0Dgit%20push%20origin%20main%0D%0Dgit%20checkout%20feature%2Fnetwork-info%0Dsed%20-i%20%271s%2F.%2A%2F%23%20sysreport%20-%20C%C3%B4ng%20c%E1%BB%A5%20b%C3%A1o%20c%C3%A1o%20h%E1%BB%87%20th%E1%BB%91ng%20v%C3%A0%20m%E1%BA%A1ng%20Linux%20%28feature%5C%2Fnetwork-info%29%2F%27%20README.md%0Dgit%20add%20README.md%0Dgit%20commit%20-m%20%22docs%3A%20update%20top%20description%20on%20feature%2Fnetwork-info%22%0Dgit%20push%20origin%20feature%2Fnetwork-info%0D%60%60%60%5Bcite%3A%201%5D%0D%0D%23%23%23%23%20B%C6%B0%E1%BB%9Bc%204.4%3A%20T%E1%BA%A1o%20Pull%20Request%2C%20gi%E1%BA%A3i%20quy%E1%BA%BFt%20xung%20%C4%91%E1%BB%99t%20v%C3%A0%20merge%20tr%C3%AAn%20GitHub%0D1.%20V%C3%A0o%20repo%20%60%5Bhttps%3A%2F%2Fgithub.com%2Ftrandangtienmi12-jpg%2Fsysreport-2400169%5D%28https%3A%2F%2Fgithub.com%2Ftrandangtienmi12-jpg%2Fsysreport-2400169%29%60%20%E2%86%92%20tab%20%2A%2APull%20requests%2A%2A%20%E2%86%92%20%2A%2ANew%20pull%20request%2A%2A%5Bcite%3A%201%2C%208%5D.%0D2.%20Ch%E1%BB%8Dn%20%60base%3A%20main%60%20%E2%86%90%20%60compare%3A%20feature%2Fnetwork-info%60%5Bcite%3A%201%5D.%0D3.%20Ti%C3%AAu%20%C4%91%E1%BB%81%3A%20%60Add%20network%20information%20report%60%2C%20ph%E1%BA%A7n%20m%C3%B4%20t%E1%BA%A3%20ghi%20r%C3%B5%20%C4%91%C3%A3%20th%C3%AAm%20b%C3%A1o%20c%C3%A1o%20card%20m%E1%BA%A1ng%20%28%60ip%20-br%20addr%60%29%2C%20c%E1%BB%95ng%20l%E1%BA%AFng%20nghe%20%28%60ss%20-tuln%60%29%20v%C3%A0%20c%E1%BA%ADp%20nh%E1%BA%ADt%20m%C3%B4%20t%E1%BA%A3%20%60README.md%60%5Bcite%3A%201%5D.%0D4.%20B%E1%BA%A5m%20%2A%2ACreate%20pull%20request%2A%2A%20%E2%86%92%20khi%20th%E1%BA%A5y%20b%C3%A1o%20xung%20%C4%91%E1%BB%99t%20%E1%BB%9F%20%60README.md%60%2C%20b%E1%BA%A5m%20%2A%2AResolve%20conflicts%2A%2A%2C%20s%E1%BB%ADa%20gi%E1%BB%AF%20l%E1%BA%A1i%20n%E1%BB%99i%20dung%20h%E1%BB%A3p%20l%C3%BD%20c%E1%BB%A7a%20c%E1%BA%A3%20hai%20ph%C3%ADa%20%28x%C3%B3a%20h%E1%BA%BFt%20%60%3C%3C%3C%3C%3C%3C%3C%60%2C%20%60%3D%3D%3D%3D%3D%3D%3D%60%2C%20%60%3E%3E%3E%3E%3E%3E%3E%60%29%2C%20b%E1%BA%A5m%20%2A%2AMark%20as%20resolved%2A%2A%20%E2%86%92%20%2A%2ACommit%20merge%2A%2A%20%E2%86%92%20%2A%2AMerge%20pull%20request%2A%2A%20%E2%86%92%20%2A%2AConfirm%20merge%2A%2A%5Bcite%3A%201%5D.@github.com': 
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git remote set-url origin https://github.com/trandangtienmi12-jpg/sysreport-2400169.git
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git push -u origin main
+[?2004lUsername for 'https://github.com': trandangtienmi12-jpg
+Password for 'https://git%20push%20origin%20v1.0.0trandangtienmi12-jpg@github.com': 
+Enumerating objects: 13, done.
+Counting objects:   7% (1/13)Counting objects:  15% (2/13)Counting objects:  23% (3/13)Counting objects:  30% (4/13)Counting objects:  38% (5/13)Counting objects:  46% (6/13)Counting objects:  53% (7/13)Counting objects:  61% (8/13)Counting objects:  69% (9/13)Counting objects:  76% (10/13)Counting objects:  84% (11/13)Counting objects:  92% (12/13)Counting objects: 100% (13/13)Counting objects: 100% (13/13), done.
+Delta compression using up to 12 threads
+Compressing objects:   9% (1/11)Compressing objects:  18% (2/11)Compressing objects:  27% (3/11)Compressing objects:  36% (4/11)Compressing objects:  45% (5/11)Compressing objects:  54% (6/11)Compressing objects:  63% (7/11)Compressing objects:  72% (8/11)Compressing objects:  81% (9/11)Compressing objects:  90% (10/11)Compressing objects: 100% (11/11)Compressing objects: 100% (11/11), done.
+Writing objects:   7% (1/13)Writing objects:  15% (2/13)Writing objects:  23% (3/13)Writing objects:  30% (4/13)Writing objects:  38% (5/13)Writing objects:  46% (6/13)Writing objects:  53% (7/13)Writing objects:  61% (8/13)Writing objects:  69% (9/13)Writing objects:  76% (10/13)Writing objects:  84% (11/13)Writing objects:  92% (12/13)Writing objects: 100% (13/13)Writing objects: 100% (13/13), 2.13 KiB | 1.06 MiB/s, done.
+Total 13 (delta 5), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas:   0% (0/5)[Kremote: Resolving deltas:  20% (1/5)[Kremote: Resolving deltas:  40% (2/5)[Kremote: Resolving deltas:  60% (3/5)[Kremote: Resolving deltas:  80% (4/5)[Kremote: Resolving deltas: 100% (5/5)[Kremote: Resolving deltas: 100% (5/5), done.[K
+To https://github.com/trandangtienmi12-jpg/sysreport-2400169.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ A[K^C[?2004l[?2004h[?2004l
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git push origin v1.0.0
+[?2004lUsername for 'https://github.com': trandangtienmi12-jpg
+Password for 'https://git%20checkout%20-b%20feature%2Fnetwork-info%0D%0Dcat%20%3C%3C%20%27EOF%27%20%3E%3E%20sysreport.sh%0D%0D%7B%0D%20%20%20%20echo%20%22%22%0D%20%20%20%20echo%20%22---%20DIA%20CHI%20IP%20CAC%20CARD%20MANG%20%28ip%20-br%20addr%29%20---%22%0D%20%20%20%20ip%20-br%20addr%0D%20%20%20%20echo%20%22%22%0D%20%20%20%20echo%20%22---%20CAC%20CONG%20DANG%20LANG%20NGHE%20%28ss%20-tuln%29%20---%22%0D%20%20%20%20ss%20-tuln%0D%7D%20%3E%3E%20%22%24OUTPUT_FILE%22%0DEOF%0D%0Dgit%20add%20sysreport.sh%0Dgit%20commit%20-m%20%22feat%3A%20add%20network%20interface%20IP%20and%20listening%20ports%20report%22%0Dgit%20push%20-u%20origin%20feature%2Fnetwork-infotrandangtienmi12-jpg@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/trandangtienmi12-jpg/sysreport-2400169.git/'
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ ^C[?2004l[?2004h[?2004l
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git checkout -b feature/network-info
+[?2004lSwitched to a new branch 'feature/network-info'
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cat << 'EOF' >> sysreport.sh
+[?2004l[?2004h> 
+[?2004l[?2004h> {
+[?2004l[?2004h>     echo ""
+[?2004l[?2004h>     echo "--- DIA CHI IP CAC CARD MANG (ip -br addr) ---"
+[?2004l[?2004h>     ip -br addr
+[?2004l[?2004h>     echo ""
+[?2004l[?2004h>     echo "--- CAC CONG DANG LANG NGHE (ss -tuln) ---"
+[?2004l[?2004h>     ss -tuln
+[?2004l[?2004h> } >> "$OUTPUT_FILE"
+[?2004l[?2004h> EOF
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git add sysreport.sh
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git commit -m "feat: add network interface IP and listening ports report"
+[?2004l[feature/network-info 0c3bdbb] feat: add network interface IP and listening ports report
+ 1 file changed, 9 insertions(+)
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git push -u origin feature/network-info
+[?2004lUsername for 'https://github.com': trandangtienmi12-jpg
+Password for 'https://trandangtienmi12-jpg@github.com': 
+Enumerating objects: 5, done.
+Counting objects:  20% (1/5)Counting objects:  40% (2/5)Counting objects:  60% (3/5)Counting objects:  80% (4/5)Counting objects: 100% (5/5)Counting objects: 100% (5/5), done.
+Delta compression using up to 12 threads
+Compressing objects:  33% (1/3)Compressing objects:  66% (2/3)Compressing objects: 100% (3/3)Compressing objects: 100% (3/3), done.
+Writing objects:  33% (1/3)Writing objects:  66% (2/3)Writing objects: 100% (3/3)Writing objects: 100% (3/3), 442 bytes | 442.00 KiB/s, done.
+Total 3 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas:   0% (0/2)[Kremote: Resolving deltas:  50% (1/2)[Kremote: Resolving deltas: 100% (2/2)[Kremote: Resolving deltas: 100% (2/2), completed with 2 local objects.[K
+remote: 
+remote: Create a pull request for 'feature/network-info' on GitHub by visiting:[K
+remote:      https://github.com/trandangtienmi12-jpg/sysreport-2400169/pull/new/feature/network-info[K
+remote: 
+To https://github.com/trandangtienmi12-jpg/sysreport-2400169.git
+ * [new branch]      feature/network-info -> feature/network-info
+branch 'feature/network-info' set up to track 'origin/feature/network-info'.
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git checkout main
+[?2004lSwitched to branch 'main'
+Your branch is up to date with 'origin/main'.
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ sed -i '1s/.*/# sysreport - Công cụ báo cáo hệ thống Linux (nhánh main)/' README.md
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git add README.md
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git commit -m "docs: update top description on main"
+[?2004l[main e6703c6] docs: update top description on main
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git push origin main
+[?2004lUsername for 'https://github.com': trandangtienmi12-jpg
+Password for 'https://%0Dgit%20checkout%20feature%2Fnetwork-info%0Dsed%20-i%20%271s%2F.%2A%2F%23%20sysreport%20-%20C%C3%B4ng%20c%E1%BB%A5%20b%C3%A1o%20c%C3%A1o%20h%E1%BB%87%20th%E1%BB%91ng%20v%C3%A0%20m%E1%BA%A1ng%20Linux%20%28feature%5C%2Fnetwork-info%29%2F%27%20README.md%0Dgit%20add%20README.md%0Dgit%20commit%20-m%20%22docs%3A%20update%20top%20description%20on%20feature%2Fnetwork-info%22%0Dgit%20push%20origin%20feature%2Fnetwork-infotrandangtienmi12-jpg@github.com': 
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git checkout feature/network-info
+[?2004lSwitched to branch 'feature/network-info'
+Your branch is up to date with 'origin/feature/network-info'.
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ sed -i '1s/.*/# sysreport - Công cụ báo cáo hệ thống và mạng Linux (feature\/network-info)/' README.md
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git add README.md
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git commit -m "docs: update top description on feature/network-info"
+[?2004l[feature/network-info bd54f75] docs: update top description on feature/network-info
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git push origin feature/network-info
+[?2004lUsername for 'https://github.com': ^C
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git checkout main
+[?2004lSwitched to branch 'main'
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ sed -i '1s/.*/# sysreport - Công cụ báo cáo hệ thống Linux (nhánh main)/' README.md
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git add README.md
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git commit -m "docs: update top description on main"
+[?2004lOn branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	[31manswers.md[m
+
+nothing added to commit but untracked files present (use "git add" to track)
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git push origin main
+[?2004lUsername for 'https://github.com': trandangtienmi12-jpg
+Password for 'https://%0Dgit%20checkout%20feature%2Fnetwork-info%0Dsed%20-i%20%271s%2F.%2A%2F%23%20sysreport%20-%20C%C3%B4ng%20c%E1%BB%A5%20b%C3%A1o%20c%C3%A1o%20h%E1%BB%87%20th%E1%BB%91ng%20v%C3%A0%20m%E1%BA%A1ng%20Linux%20%28feature%5C%2Fnetwork-info%29%2F%27%20README.md%0Dgit%20add%20README.md%0Dgit%20commit%20-m%20%22docs%3A%20update%20top%20description%20on%20feature%2Fnetwork-info%22%0Dgit%20push%20origin%20feature%2Fnetwork-infotrandangtienmi12-jpg@github.com': 
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git checkout main
+[?2004lAlready on 'main'
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git add answers.md
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git commit -m "docs: add answers.md"
+[?2004l[main 7a214db] docs: add answers.md
+ 1 file changed, 3 insertions(+)
+ create mode 100644 answers.md
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git push origin main
+[?2004lUsername for 'https://github.com': trandangtienmi12= -jpg
+Password for 'https://%0Dgit%20checkout%20feature%2Fnetwork-info%0Dgit%20push%20origin%20feature%2Fnetwork-infotrandangtienmi12-jpg@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/trandangtienmi12-jpg/sysreport-2400169.git/'
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git checkout main
+[?2004lAlready on 'main'
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git pull origin main
+[?2004lremote: Enumerating objects: 1, done.[K
+remote: Counting objects: 100% (1/1)[Kremote: Counting objects: 100% (1/1), done.[K
+remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)[K
+Unpacking objects: 100% (1/1)Unpacking objects: 100% (1/1), 928 bytes | 928.00 KiB/s, done.
+From https://github.com/trandangtienmi12-jpg/sysreport-2400169
+ * branch            main       -> FETCH_HEAD
+   e11eba3..3bd1af5  main       -> origin/main
+[33mhint: You have divergent branches and need to specify how to reconcile them.[m
+[33mhint: You can do so by running one of the following commands sometime before[m
+[33mhint: your next pull:[m
+[33mhint:[m
+[33mhint:   git config pull.rebase false  # merge[m
+[33mhint:   git config pull.rebase true   # rebase[m
+[33mhint:   git config pull.ff only       # fast-forward only[m
+[33mhint:[m
+[33mhint: You can replace "git config" with "git config --global" to set a default[m
+[33mhint: preference for all repositories. You can also pass --rebase, --no-rebase,[m
+[33mhint: or --ff-only on the command line to override the configured default per[m
+[33mhint: invocation.[m
+fatal: Need to specify how to reconcile divergent branches.
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ echo "Ghi chú: Sẽ bổ sung mục nhiệt độ CPU ở phiên bản tiếp theo." >> README.md
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git add README.md
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git commit -m "docs: add CPU temperature roadmap note, Closes #1"
+[?2004l[main 1c40646] docs: add CPU temperature roadmap note, Closes #1
+ 1 file changed, 1 insertion(+)
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git push origin main
+[?2004lUsername for 'https://github.com': trandangtienmi12-jpg
+Password for 'https://%0Dgit%20pull%20origin%20main%0Dgit%20branch%20-d%20feature%2Fnetwork-info%0Dgit%20push%20origin%20--delete%20feature%2Fnetwork-info%0Dgit%20log%20--oneline%20--graph%20--all%20%3E%20~%2Fthuchanh_2400169%2Fgitlog_final.txt%0Dcat%20~%2Fthuchanh_2400169%2Fgitlog_final.txttrandangtienmi12-jpg@github.com': 
+To https://github.com/trandangtienmi12-jpg/sysreport-2400169.git
+ [31m! [rejected]       [m main -> main (non-fast-forward)
+[31merror: failed to push some refs to 'https://github.com/trandangtienmi12-jpg/sysreport-2400169.git'
+[m[33mhint: Updates were rejected because the tip of your current branch is behind[m
+[33mhint: its remote counterpart. If you want to integrate the remote changes,[m
+[33mhint: use 'git pull' before pushing again.[m
+[33mhint: See the 'Note about fast-forwards' in 'git push --help' for details.[m
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git pull --no-rebase origin main
+[?2004lFrom https://github.com/trandangtienmi12-jpg/sysreport-2400169
+ * branch            main       -> FETCH_HEAD
+hint: Waiting for your editor to close the file... [?2004h[?1049h[22;0;0t[1;50r(B[m[4l[?7h[39;49m[?1h=[?1h=[?25l[39;49m(B[m[H[2J[48;54H(B[0;7m[ Reading... ](B[m[48;53H(B[0;7m[ Read 6 lines ](B[m[H(B[0;7m  GNU nano 8.7.1                   /home/dang_tien/thuchanh_2400169/sysreport/.git/MERGE_MSG                            [1;119H(B[m[49d(B[0;7m^G(B[m Help[49;16H(B[0;7m^O(B[m Write Out   (B[0;7m^F(B[m Where Is    (B[0;7m^K(B[m Cut[49;61H(B[0;7m^T(B[m Execute     (B[0;7m^C(B[m Location    (B[0;7mM-U(B[m Undo[106G(B[0;7mM-A(B[m Set Mark[50d(B[0;7m^X(B[m Exit[50;16H(B[0;7m^R(B[m Read File   (B[0;7m^\(B[m Replace     (B[0;7m^U(B[m Paste[61G(B[0;7m^J(B[m Justify     (B[0;7m^/(B[m Go To Line  (B[0;7mM-E(B[m Redo[106G(B[0;7mM-6(B[m Copy[2dMerge branch 'main' of [94mhttps://github.com/trandangtienmi12-jpg/sysreport-2400169[3d[36m# Please enter a commit message to explain why this merge is necessary,[4d# especially if it merges an updated upstream into a topic branch.[5d#[6d# Lines starting with '#' will be ignored, and an empty message aborts[7d# the commit.[2d[39m(B[m[?12l[?25h[?25l[1;94H(B[0;7m*[48d(B[m[K[1;119H7[2;48r8[2d[4T[1;50r[2;1Hgit push origin main[3dgit branch -d feature/network-info[4dgit push origin --delete feature/network-info[5dgit log --oneline --graph --all > ~/thuchanh_2400169/gitlog_final.txt[6d[?12l[?25hcat ~/thuchanh_2400169/gitlog_final.txtMerge branch 'main' of [94mhttps://github.com/trandangtienmi12-jpg/sysreport-2400169[6;40H[39m(B[m[?25l[48d(B[0;7mSave modified buffer?                                                                                                   [49;1H Y(B[m Yes[K[50d(B[0;7m N(B[m No  [50;16H (B[0;7m^C(B[m Cancel[K[48;23H[?12l[?25h[?25l[J[50d[?12l[?25h[50;1H[?1049l[23;0;0t[?1l>[?2004l[KMerge made by the 'ort' strategy.
+ sysreport.sh | 9 [32m+++++++++[m
+ 1 file changed, 9 insertions(+)
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git push origin main
+[?2004lUsername for 'https://github.com': trandangtienmi12-jpg
+Password for 'https://git%20branch%20-d%20feature%2Fnetwork-info%0Dgit%20push%20origin%20--delete%20feature%2Fnetwork-info%0Dgit%20log%20--oneline%20--graph%20--all%20%3E%20~%2Fthuchanh_2400169%2Fgitlog_final.txt%0Dcat%20~%2Fthuchanh_2400169%2Fgitlog_final.txttrandangtienmi12-jpg@github.com': 
+Enumerating objects: 15, done.
+Counting objects:   7% (1/14)Counting objects:  14% (2/14)Counting objects:  21% (3/14)Counting objects:  28% (4/14)Counting objects:  35% (5/14)Counting objects:  42% (6/14)Counting objects:  50% (7/14)Counting objects:  57% (8/14)Counting objects:  64% (9/14)Counting objects:  71% (10/14)Counting objects:  78% (11/14)Counting objects:  85% (12/14)Counting objects:  92% (13/14)Counting objects: 100% (14/14)Counting objects: 100% (14/14), done.
+Delta compression using up to 12 threads
+Compressing objects:   9% (1/11)Compressing objects:  18% (2/11)Compressing objects:  27% (3/11)Compressing objects:  36% (4/11)Compressing objects:  45% (5/11)Compressing objects:  54% (6/11)Compressing objects:  63% (7/11)Compressing objects:  72% (8/11)Compressing objects:  81% (9/11)Compressing objects:  90% (10/11)Compressing objects: 100% (11/11)Compressing objects: 100% (11/11), done.
+Writing objects:   9% (1/11)Writing objects:  18% (2/11)Writing objects:  27% (3/11)Writing objects:  36% (4/11)Writing objects:  45% (5/11)Writing objects:  54% (6/11)Writing objects:  63% (7/11)Writing objects:  72% (8/11)Writing objects:  81% (9/11)Writing objects:  90% (10/11)Writing objects: 100% (11/11)Writing objects: 100% (11/11), 1.64 KiB | 1.64 MiB/s, done.
+Total 11 (delta 5), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas:   0% (0/5)[Kremote: Resolving deltas:  20% (1/5)[Kremote: Resolving deltas:  40% (2/5)[Kremote: Resolving deltas:  60% (3/5)[Kremote: Resolving deltas:  80% (4/5)[Kremote: Resolving deltas: 100% (5/5)[Kremote: Resolving deltas: 100% (5/5), completed with 1 local object.[K
+To https://github.com/trandangtienmi12-jpg/sysreport-2400169.git
+   3bd1af5..240384b  main -> main
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git branch -d feature/network-info
+[?2004lerror: the branch 'feature/network-info' is not fully merged
+[33mhint: If you are sure you want to delete it, run 'git branch -D feature/network-info'[m
+[33mhint: Disable this message with "git config set advice.forceDeleteBranch false"[m
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git push origin --delete feature/network-info
+[?2004lUsername for 'https://github.com': trandangtienmi12-jpg
+Password for 'https://git%20log%20--oneline%20--graph%20--all%20%3E%20~%2Fthuchanh_2400169%2Fgitlog_final.txt%0Dcat%20~%2Fthuchanh_2400169%2Fgitlog_final.txttrandangtienmi12-jpg@github.com': 
+To https://github.com/trandangtienmi12-jpg/sysreport-2400169.git
+ - [deleted]         feature/network-info
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git branch -D feature/network-info
+[?2004lDeleted branch feature/network-info (was bd54f75).
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git log --oneline --graph --all > ~/thuchanh_2400169/gitlog_final.txt
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cat ~/thuchanh_2400169/gitlog_final.txt
+[?2004l*   240384b Merge branch 'main' of https://github.com/trandangtienmi12-jpg/sysreport-2400169
+|\  
+| *   3bd1af5 Merge pull request #1 from trandangtienmi12-jpg/feature/network-info
+| |\  
+| | * 0c3bdbb feat: add network interface IP and listening ports report
+| |/  
+* | 1c40646 docs: add CPU temperature roadmap note, Closes #1
+* | 7a214db docs: add answers.md
+* | e6703c6 docs: update top description on main
+|/  
+* e11eba3 Revert "feat: introduce intentional bug in process count"
+* b318603 feat: introduce intentional bug in process count
+* 49f67c8 chore: ignore report files, tmp directory, and log files
+* 2886678 docs: add project overview, installation, and usage
+* 4298e39 feat: add system report shell script
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git pull --no-rebase origin main
+[?2004lremote: Enumerating objects: 4, done.[K
+remote: Counting objects:  25% (1/4)[Kremote: Counting objects:  50% (2/4)[Kremote: Counting objects:  75% (3/4)[Kremote: Counting objects: 100% (4/4)[Kremote: Counting objects: 100% (4/4), done.[K
+remote: Compressing objects:  33% (1/3)[Kremote: Compressing objects:  66% (2/3)[Kremote: Compressing objects: 100% (3/3)[Kremote: Compressing objects: 100% (3/3), done.[K
+remote: Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)[K
+Unpacking objects:  33% (1/3)Unpacking objects:  66% (2/3)Unpacking objects: 100% (3/3)Unpacking objects: 100% (3/3), 1.51 KiB | 1.51 MiB/s, done.
+From https://github.com/trandangtienmi12-jpg/sysreport-2400169
+ * branch            main       -> FETCH_HEAD
+   240384b..2332285  main       -> origin/main
+Updating 240384b..2332285
+Fast-forward
+ LICENSE | 21 [32m+++++++++++++++++++++[m
+ 1 file changed, 21 insertions(+)
+ create mode 100644 LICENSE
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git branch -D feature/network-info 2>/dev/null || true
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cat << 'EOF' >> answers.md
+[?2004l[?2004h> 
+[?2004l[?2004h> ## 2. Giấy phép mã nguồn mở
+[?2004l[?2004h> - **(a) Loại giấy phép:** MIT License là giấy phép **permissive** (cho phép tự do).
+[?2004l[?2004h> - **(b) Điểm khác biệt chính giữa MIT và GPL-3.0:** MIT cho phép sử dụng, sửa đổi và phân phối lại mã nguồn (kể cả trong phần mềm đóng mã/thương mại) chỉ cần giữ nguyên thông báo bản quyền và giấy phép MIT; trong khi GPL-3.0 là copyleft mạnh, yêu cầu các bản phái sinh hoặc tác phẩm kết hợp phân phối ra bên ngoài cũng phải giữ giấy phép GPL-3.0 và cung cấp mã nguồn tương ứng.
+[?2004l[?2004h> - **(c) 3 phần mềm mã nguồn mở đã dùng trong bài và giấy phép:**
+[?2004l[?2004h>   1. **GNU Bash**: giấy phép **GPL-3.0-or-later**.
+[?2004l[?2004h>   2. **Git**: giấy phép **GPL-2.0** (một số tệp/thành phần đi kèm có giấy phép riêng theo từng tệp).
+[?2004l[?2004h>   3. **GNU Coreutils** (`ls`, `cp`, `mv`, `rm`, `cat`, `head`, `wc`, `date`, `uname`...): giấy phép **GPL-3.0-or-later**.
+[?2004l[?2004h> EOF
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git add answers.md
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git commit -m "docs: add open source license answers"
+[?2004l[main 3dcf6ba] docs: add open source license answers
+ 1 file changed, 8 insertions(+)
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git push origin main
+[?2004lUsername for 'https://github.com': trandangtienmi12-jpg
+Password for 'https://git%20log%20--oneline%20--graph%20--all%20%3E%20~%2Fthuchanh_2400169%2Fgitlog_final.txt%0Dcat%20~%2Fthuchanh_2400169%2Fgitlog_final.txttrandangtienmi12-jpg@github.com': 
+Enumerating objects: 5, done.
+Counting objects:  20% (1/5)Counting objects:  40% (2/5)Counting objects:  60% (3/5)Counting objects:  80% (4/5)Counting objects: 100% (5/5)Counting objects: 100% (5/5), done.
+Delta compression using up to 12 threads
+Compressing objects:  33% (1/3)Compressing objects:  66% (2/3)Compressing objects: 100% (3/3)Compressing objects: 100% (3/3), done.
+Writing objects:  33% (1/3)Writing objects:  66% (2/3)Writing objects: 100% (3/3)Writing objects: 100% (3/3), 1.10 KiB | 562.00 KiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas:   0% (0/1)[Kremote: Resolving deltas: 100% (1/1)[Kremote: Resolving deltas: 100% (1/1), completed with 1 local object.[K
+To https://github.com/trandangtienmi12-jpg/sysreport-2400169.git
+   2332285..3dcf6ba  main -> main
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cd ~/thuchanh_2400169/sysreport
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ git log --oneline --graph --all > ~/thuchanh_2400169/gitlog_final.txt
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ cat ~/thuchanh_2400169/gitlog_final.txt
+[?2004l* 3dcf6ba docs: add open source license answers
+* 2332285 Create LICENSE
+*   240384b Merge branch 'main' of https://github.com/trandangtienmi12-jpg/sysreport-2400169
+|\  
+| *   3bd1af5 Merge pull request #1 from trandangtienmi12-jpg/feature/network-info
+| |\  
+| | * 0c3bdbb feat: add network interface IP and listening ports report
+| |/  
+* | 1c40646 docs: add CPU temperature roadmap note, Closes #1
+* | 7a214db docs: add answers.md
+* | e6703c6 docs: update top description on main
+|/  
+* e11eba3 Revert "feat: introduce intentional bug in process count"
+* b318603 feat: introduce intentional bug in process count
+* 49f67c8 chore: ignore report files, tmp directory, and log files
+* 2886678 docs: add project overview, installation, and usage
+* 4298e39 feat: add system report shell script
+[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ 
+[?2004l[?2004h]0;dang_tien@DESKTOP-AAP6DC1: ~/thuchanh_2400169/sysreport[01;32mdang_tien@DESKTOP-AAP6DC1[00m:[01;34m~/thuchanh_2400169/sysreport[00m$ exit
+[?2004lexit
+
+Script done on 2026-12-14 11:13:42+03:00 [COMMAND_EXIT_CODE="0"]

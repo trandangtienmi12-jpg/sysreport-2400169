@@ -1,4 +1,4 @@
-# sysreport
+# sysreport - Công cụ báo cáo hệ thống Linux (nhánh main)
 
 Công cụ dòng lệnh mã nguồn mở viết bằng Shell Script giúp thu thập thông tin hệ thống Linux và xuất báo cáo.
 
